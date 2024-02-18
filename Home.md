@@ -1,0 +1,55 @@
+# Single Responsibility Principle (SRP)
+
+The Single Responsibility Principle (SRP) is one of the SOLID principles of object-oriented design. It emphasizes that a class should have only one reason to change, meaning it should have a single responsibility or job.
+
+## Key Points and Guidelines:
+
+1. **Separation of Concerns:** Each class or module should be responsible for one and only one concern or functionality. This helps in isolating changes related to a specific aspect of the system.
+
+2. **Encapsulation:** Encapsulate the functionality related to a single responsibility within a class. This includes both data and behavior.
+
+3. **High Cohesion:** Aim for high cohesion within a class, meaning the members (methods and properties) of a class should be closely related and contribute to a single purpose.
+
+4. **Low Coupling:** Classes should be loosely coupled, depending on abstractions or interfaces rather than concrete implementations. This allows for flexibility and easier substitution of components.
+
+## Example (C#):
+
+```csharp
+// Before SRP
+public class Report
+{
+    public string Title { get; set; }
+    public string Content { get; set; }
+
+    public void GenerateReport()
+    {
+        // Generate the report content
+    }
+
+    public void SaveToFile()
+    {
+        // Save the report to a file
+    }
+}
+
+// After SRP
+public class Report
+{
+    public string Title { get; set; }
+    public string Content { get; set; }
+}
+
+public class ReportGenerator
+{
+    public string GenerateReportContent(Report report)
+    {
+        // Generate the report content
+    }
+}
+
+public class ReportSaver
+{
+    public void SaveToFile(Report report)
+    {
+        // Save the report to a file
+    }
