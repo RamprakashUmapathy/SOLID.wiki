@@ -55,6 +55,7 @@ public class ReportSaver
     }
 }
 
+```
 ### Open/Closed Principle (O):
 
 **Definition:** Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification.
@@ -77,3 +78,49 @@ public class AreaCalculator
     }
 }
 
+```
+
+In this example, the AreaCalculator class calculates the area of a rectangle based on its width and height. Now, let's say you want to extend this to calculate the area of a circle. If you follow the Open/Closed Principle, you would create an interface and implement it for both rectangle and circle:
+
+```csharp
+
+// Interface for shapes
+public interface IShape
+{
+    double CalculateArea();
+}
+
+// Rectangle class implementing the IShape interface
+public class Rectangle : IShape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+
+    public double CalculateArea()
+    {
+        return Width * Height;
+    }
+}
+
+// Circle class implementing the IShape interface
+public class Circle : IShape
+{
+    public double Radius { get; set; }
+
+    public double CalculateArea()
+    {
+        return Math.PI * Radius * Radius;
+    }
+}
+
+// Updated AreaCalculator class using the IShape interface
+public class AreaCalculator
+{
+    public double CalculateArea(IShape shape)
+    {
+        return shape.CalculateArea();
+    }
+}
+```
+
+With this approach, you can add new shapes (like Circle) without modifying the existing AreaCalculator or other shape classes. This adheres to the Open/Closed Principle by allowing extension without modification.
