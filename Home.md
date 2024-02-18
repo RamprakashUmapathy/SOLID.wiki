@@ -124,3 +124,49 @@ public class AreaCalculator
 ```
 
 With this approach, you can add new shapes (like Circle) without modifying the existing AreaCalculator or other shape classes. This adheres to the Open/Closed Principle by allowing extension without modification.
+
+### Liskov Substitution Principle (L):
+
+**Definition:** Objects of a superclass should be able to be replaced with objects of a subclass without affecting the correctness of the program.
+
+**Explanation:**
+The Liskov Substitution Principle (LSP) is one of the SOLID principles in object-oriented design. It emphasizes that objects of a base class should be replaceable with objects of a derived class without affecting the correctness of the program. In other words, a subclass should be able to substitute its parent class without altering the desirable properties of the program.
+
+**Example in C#:**
+
+Suppose we have a class hierarchy representing shapes:
+
+```csharp
+// Base class representing a shape
+public class Shape
+{
+    public virtual double Area()
+    {
+        return 0;
+    }
+}
+
+// Derived class representing a rectangle
+public class Rectangle : Shape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+
+    public override double Area()
+    {
+        return Width * Height;
+    }
+}
+
+// Derived class representing a square
+public class Square : Shape
+{
+    public double Side { get; set; }
+
+    public override double Area()
+    {
+        return Side * Side;
+    }
+}
+```
+
