@@ -53,3 +53,27 @@ public class ReportSaver
     {
         // Save the report to a file
     }
+}
+
+### Open/Closed Principle (O):
+
+**Definition:** Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification.
+
+**Example in C#:**
+
+```csharp
+// This is an example of a class that violates the Open/Closed Principle
+public class Rectangle
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+}
+
+public class AreaCalculator
+{
+    public double CalculateArea(Rectangle rectangle)
+    {
+        return rectangle.Width * rectangle.Height;
+    }
+}
+
